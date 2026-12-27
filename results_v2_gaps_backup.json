@@ -1,0 +1,267 @@
+{
+  "env": {
+    "device": "Tesla T4",
+    "jax_version": "0.11.1"
+  },
+  "vram_checkpoint_bench": [
+    {
+      "res": 64,
+      "steps": 8,
+      "checkpoint": false,
+      "base_w": 32,
+      "ok": true,
+      "peak_gb": 3.928,
+      "bytes_limit_gb": 10.924
+    },
+    {
+      "res": 64,
+      "steps": 8,
+      "checkpoint": true,
+      "base_w": 32,
+      "ok": true,
+      "peak_gb": 0.536,
+      "bytes_limit_gb": 10.924
+    },
+    {
+      "res": 64,
+      "steps": 32,
+      "checkpoint": false,
+      "base_w": 32,
+      "ok": false,
+      "error": "RESOURCE_EXHAUSTED: Out of memory while trying to allocate 15.06GiB with allocator GPU_0_bfc on device 0. [executable_name='jit_lf'] [tf-all"
+    },
+    {
+      "res": 64,
+      "steps": 32,
+      "checkpoint": true,
+      "base_w": 32,
+      "ok": true,
+      "peak_gb": 0.536,
+      "bytes_limit_gb": 10.924
+    },
+    {
+      "res": 128,
+      "steps": 8,
+      "checkpoint": false,
+      "base_w": 32,
+      "ok": false,
+      "error": "RESOURCE_EXHAUSTED: Out of memory while trying to allocate 15.49GiB with allocator GPU_0_bfc on device 0. [tf-allocator-allocation-error='']"
+    },
+    {
+      "res": 128,
+      "steps": 8,
+      "checkpoint": true,
+      "base_w": 32,
+      "ok": true,
+      "peak_gb": 1.839,
+      "bytes_limit_gb": 10.924
+    },
+    {
+      "res": 128,
+      "steps": 32,
+      "checkpoint": false,
+      "base_w": 32,
+      "ok": false,
+      "error": "RESOURCE_EXHAUSTED: Out of memory while trying to allocate 59.97GiB with allocator GPU_0_bfc on device 0. [tf-allocator-allocation-error='']"
+    },
+    {
+      "res": 128,
+      "steps": 32,
+      "checkpoint": true,
+      "base_w": 32,
+      "ok": true,
+      "peak_gb": 1.839,
+      "bytes_limit_gb": 10.924
+    },
+    {
+      "res": 256,
+      "steps": 8,
+      "checkpoint": false,
+      "base_w": 32,
+      "ok": false,
+      "error": "RESOURCE_EXHAUSTED: Out of memory while trying to allocate 61.95GiB with allocator GPU_0_bfc on device 0. [tf-allocator-allocation-error='']"
+    },
+    {
+      "res": 256,
+      "steps": 8,
+      "checkpoint": true,
+      "base_w": 32,
+      "ok": true,
+      "peak_gb": 6.611,
+      "bytes_limit_gb": 10.924
+    },
+    {
+      "res": 256,
+      "steps": 32,
+      "checkpoint": true,
+      "base_w": 32,
+      "ok": true,
+      "peak_gb": 6.611,
+      "bytes_limit_gb": 10.924
+    }
+  ],
+  "classical_baselines_v2": [
+    {
+      "method": "LLF",
+      "grid": "64x64",
+      "ms_per_step": 0.13903757505324035,
+      "total_ms": 10.960795500030448,
+      "rel_l2": 0.1199965002015233,
+      "max_cons_err": 9.894371032714844e-06,
+      "min_p": 0.12389003485441208
+    },
+    {
+      "method": "MUSCL-Minmod",
+      "grid": "64x64",
+      "ms_per_step": 0.22488393139313842,
+      "total_ms": 18.028195166683265,
+      "rel_l2": 0.05306654719364209,
+      "max_cons_err": 1.291278749704361e-05,
+      "min_p": 0.04423677921295166
+    },
+    {
+      "method": "MUSCL-MC",
+      "grid": "64x64",
+      "ms_per_step": 0.1763900353435889,
+      "total_ms": 14.140601166711045,
+      "rel_l2": 0.040307265274653524,
+      "max_cons_err": 1.154094934463501e-05,
+      "min_p": 0.03624932840466499
+    },
+    {
+      "method": "Kuzmin-MCL-pair",
+      "grid": "64x64",
+      "ms_per_step": 0.23904611642377885,
+      "total_ms": 19.163530333306273,
+      "rel_l2": 0.056832536584503636,
+      "max_cons_err": 1.1183321475982666e-05,
+      "min_p": 0.05736154317855835
+    },
+    {
+      "method": "Kuzmin-MCL-v2",
+      "grid": "64x64",
+      "ms_per_step": 0.2502024948027607,
+      "total_ms": 20.057900000021316,
+      "rel_l2": 0.04290341806578605,
+      "max_cons_err": 1.1961907148361206e-05,
+      "min_p": 0.04433339834213257
+    },
+    {
+      "method": "WENO5-Z",
+      "grid": "64x64",
+      "ms_per_step": 0.3009264688794115,
+      "total_ms": 24.17442633331272,
+      "rel_l2": 0.03471500462910626,
+      "max_cons_err": 8.203089237213135e-06,
+      "min_p": 0.037008773535490036
+    },
+    {
+      "method": "LLF",
+      "grid": "128x128",
+      "ms_per_step": 0.16966955972675682,
+      "total_ms": 24.856590499969872,
+      "rel_l2": 0.10147714956353109,
+      "max_cons_err": 5.291774868965149e-06,
+      "min_p": 0.07393697649240494
+    },
+    {
+      "method": "MUSCL-Minmod",
+      "grid": "128x128",
+      "ms_per_step": 0.16208762035060972,
+      "total_ms": 24.691347500076215,
+      "rel_l2": 0.036628715087620854,
+      "max_cons_err": 6.6980719566345215e-06,
+      "min_p": 0.034813713282346725
+    },
+    {
+      "method": "MUSCL-MC",
+      "grid": "128x128",
+      "ms_per_step": 0.16920802297630655,
+      "total_ms": 25.776022166724033,
+      "rel_l2": 0.024056333049278084,
+      "max_cons_err": 7.489696145057678e-06,
+      "min_p": 0.03407936170697212
+    },
+    {
+      "method": "Kuzmin-MCL-pair",
+      "grid": "128x128",
+      "ms_per_step": 0.2582862450329534,
+      "total_ms": 39.00122299997596,
+      "rel_l2": 0.04525388863597376,
+      "max_cons_err": 6.4782798290252686e-06,
+      "min_p": 0.02313818968832493
+    },
+    {
+      "method": "Kuzmin-MCL-v2",
+      "grid": "128x128",
+      "ms_per_step": 0.25905704048128547,
+      "total_ms": 39.46302249998249,
+      "rel_l2": 0.02599256394751137,
+      "max_cons_err": 1.3990327715873718e-05,
+      "min_p": 0.03559209033846855
+    },
+    {
+      "method": "WENO5-Z",
+      "grid": "128x128",
+      "ms_per_step": 0.299107316192883,
+      "total_ms": 45.564014500049176,
+      "rel_l2": 0.018109217688712913,
+      "max_cons_err": 1.225993037223816e-05,
+      "min_p": 0.034691013395786285
+    },
+    {
+      "method": "LLF",
+      "grid": "256x256",
+      "ms_per_step": 0.33652364538587004,
+      "total_ms": 96.63837349997569,
+      "rel_l2": 0.07922649973382552,
+      "max_cons_err": 2.3365020751953125e-05,
+      "min_p": 0.053046345710754395
+    },
+    {
+      "method": "MUSCL-Minmod",
+      "grid": "256x256",
+      "ms_per_step": 0.3808791268864738,
+      "total_ms": 113.56545966665028,
+      "rel_l2": 0.019428892386107083,
+      "max_cons_err": 2.956390380859375e-05,
+      "min_p": 0.033238936215639114
+    },
+    {
+      "method": "MUSCL-MC",
+      "grid": "256x256",
+      "ms_per_step": 0.36950220454549776,
+      "total_ms": 111.09699616667967,
+      "rel_l2": 0.009816171290973822,
+      "max_cons_err": 4.9114227294921875e-05,
+      "min_p": 0.03272968530654907
+    },
+    {
+      "method": "Kuzmin-MCL-pair",
+      "grid": "256x256",
+      "ms_per_step": 0.7586634777463831,
+      "total_ms": 224.43794549997165,
+      "rel_l2": 0.0365445475326851,
+      "max_cons_err": 2.09808349609375e-05,
+      "min_p": 0.0038933753967285156
+    },
+    {
+      "method": "Kuzmin-MCL-v2",
+      "grid": "256x256",
+      "ms_per_step": 0.6737709916758571,
+      "total_ms": 202.35588783331573,
+      "rel_l2": 0.011158145241400538,
+      "max_cons_err": 3.4332275390625e-05,
+      "min_p": 0.03313858434557915
+    },
+    {
+      "method": "WENO5-Z",
+      "grid": "256x256",
+      "ms_per_step": 0.7458852198779711,
+      "total_ms": 223.88988016670433,
+      "rel_l2": 8.41127840121858e-12,
+      "max_cons_err": 4.9591064453125e-05,
+      "min_p": 0.0333486907184124
+    }
+  ]
+}
